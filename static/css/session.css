@@ -36,7 +36,7 @@
 
 .present-view .matrix-cell {
   /* The present window is often smaller than full screen (e.g. beside a
-     PowerPoint on the same projector), so scale the squares with the window
+     presentation software on the same projector), so scale the squares with the window
      height: the whole 4x4 board then fits without scrolling. Capped at 150px
      so a full-size projector window keeps the previous look. 380px is the
      approximate height of everything around the grid (topbar, subtabs, card
