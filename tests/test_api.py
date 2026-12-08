@@ -396,3 +396,31 @@ class TestMatrixSizeApi:
         assert "Nästan säker" in text
         assert "Katastrofal" in text
         assert "Mycket Hög" in text
+
+    def test_csv_consequence_columns_come_before_probability(self, add_session, test_client):
+        """Issue #46: Consequence-first ordering in the CSV export (sv + en)."""
+        import csv
+        import io
+
+        sid = "CSWORD1"
+        session = add_session(sid, votes=[(3, 2)])
+        risk = session["risks"][0]
+        risk["revealed"] = True
+
+        for lang, cons_h, prob_h, avg_cons_h, avg_prob_h, dist in (
+            ("sv", "Konsekvens (1-4)", "Sannolikhet (1-4)", "Medel Konsekvens", "Medel Sannolikhet", "K2xS3: 1 st"),
+            ("en", "Consequence (1-4)", "Probability (1-4)", "Avg Consequence", "Avg Probability", "C2xP3: 1"),
+        ):
+            resp = test_client.get(f"/api/sessions/{sid}/export.csv?lang={lang}")
+            assert resp.status_code == 200
+            rows = list(csv.reader(io.StringIO(resp.content.decode("utf-8-sig")), delimiter=";"))
+            header = rows[0]
+            assert header.index(cons_h) < header.index(prob_h)
+            assert header.index(avg_cons_h) < header.index(avg_prob_h)
+            data_row = next(r for r in rows if r and r[0] == "#1")
+            # Consequence cells (value + label) sit directly before the probability cells
+            ci = header.index(cons_h)
+            assert data_row[ci] == "2"
+            assert data_row[ci + 1] != ""  # consequence text label
+            assert data_row[ci + 2] == "3"  # probability value
+            assert dist in data_row[-1]

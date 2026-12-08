@@ -55,6 +55,14 @@
 .axis-subtitle {
   font-size: 0.78rem;
   color: var(--text-muted);
+  /* Reserve two lines (line-height 1.5) so the voting buttons of both axes
+     line up even when the subtitle wraps – e.g. the English consequence
+     text is longer than the Swedish one. */
+  min-height: 3em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .vote-options-list {
