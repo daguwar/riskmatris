@@ -603,18 +603,58 @@
           </div>
         </div>
 
-        <!-- Table overview of all risks + export -->
+        <!-- Export: PNG image and CSV file of the results -->
+        <div class="card session-card" id="exportCard">
+          <h2 data-i18n="export.title">Exportera resultat</h2>
+          <div class="card-actions-row export-actions-row">
+            <div class="label-row export-action">
+              <button type="button" class="btn btn-primary btn-sm" id="btnExportPng" data-i18n="export.png" data-i18n-title="export.pngTitle" title="Ladda ner sammanställningsmatrisen som högupplöst PNG-bild – klistra in den i t.ex. en presentation eller rapport">
+                PNG-bild
+              </button>
+              <details class="info-popup">
+                <summary
+                  class="info-btn"
+                  data-i18n-title="info.title"
+                  data-i18n-aria-label="info.ariaLabel"
+                  title="Mer information"
+                  aria-label="Visa mer information"
+                >
+                  <span aria-hidden="true">i</span>
+                </summary>
+                <p class="info-popup-content" data-i18n="export.pngHint">
+                  En bild av sammanställningsmatrisen med alla låsta risker och deras risknivåer.
+                  Använd den t.ex. i en presentation, ett mötesprotokoll eller en rapport.
+                </p>
+              </details>
+            </div>
+            <div class="label-row export-action">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv" data-i18n="export.csv" data-i18n-title="export.csvTitle" title="Ladda ner alla risker som CSV-fil – öppnas i valfritt kalkylprogram">
+                CSV-fil
+              </button>
+              <details class="info-popup">
+                <summary
+                  class="info-btn"
+                  data-i18n-title="info.title"
+                  data-i18n-aria-label="info.ariaLabel"
+                  title="Mer information"
+                  aria-label="Visa mer information"
+                >
+                  <span aria-hidden="true">i</span>
+                </summary>
+                <p class="info-popup-content" data-i18n="export.csvHint">
+                  Alla risker i tabellform: etiketter, antal röster, snitt, slutlig placering och
+                  risknivå. Öppnas i valfritt kalkylprogram – t.ex. för att sortera, filtrera
+                  eller göra egna beräkningar.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table overview of all risks -->
         <div class="card summary-table-card">
           <div class="summary-table-head">
             <h2 data-i18n="table.title">Tabellöversikt över risker</h2>
-            <div class="export-buttons-row">
-              <button type="button" class="btn btn-primary btn-sm" id="btnExportPng" data-i18n="export.png">
-                PNG-bild (PowerPoint)
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv" data-i18n="export.csv">
-                Excel (CSV)
-              </button>
-            </div>
           </div>
           <div class="table-responsive">
             <table class="risk-summary-table">

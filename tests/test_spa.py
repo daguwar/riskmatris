@@ -102,3 +102,31 @@ class TestConsequenceFirstOrder:
         # The admin voting panel reuses the participant axis keys
         assert html.count('data-i18n="vote.consAxis"') == 2
         assert html.count('data-i18n="vote.probAxis"') == 2
+
+
+class TestExportCard:
+    """Issue #48: PNG/CSV export buttons live in their own card (not in the
+    summary-table header) and their labels no longer name specific apps."""
+
+    def test_export_buttons_in_dedicated_card(self, test_client):
+        resp = test_client.get("/")
+        assert resp.status_code == 200
+        html = resp.text
+        card = html.index('id="exportCard"')
+        assert card < html.index('id="btnExportPng"') < html.index('id="btnExportCsv"')
+        # Not inside the summary-table header anymore
+        head = html.index("summary-table-head")
+        table = html.index("table-responsive")
+        assert 'id="btnExportPng"' not in html[head:table]
+        assert 'id="btnExportCsv"' not in html[head:table]
+
+    def test_export_button_labels_have_no_app_names(self):
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parent.parent
+        for lang in ("sv", "en"):
+            data = json.loads((root / "static" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
+            for key in ("export.png", "export.csv"):
+                value = data[key].lower()
+                assert "powerpoint" not in value and "excel" not in value, f"{lang}:{key}"

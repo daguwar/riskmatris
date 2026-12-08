@@ -3,7 +3,7 @@ import { getLang, t } from "./i18n.js";
 import { drawRoundedRect, getCellMeta } from "./utils.js";
 
 /**
- * High-resolution PNG Export of the Summary Matrix (for PowerPoint).
+ * High-resolution PNG export of the summary matrix (for presentations, reports).
  */
 export function exportSummaryMatrixAsPng(state) {
   const size = state.matrix_size === 3 || state.matrix_size === 5 ? state.matrix_size : 4;
