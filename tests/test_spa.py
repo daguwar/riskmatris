@@ -72,3 +72,21 @@ class TestAboutPage:
         resp = test_client.get("/")
         assert resp.status_code == 200
         assert 'href="/about"' in resp.text
+
+
+class TestConsequenceFirstOrder:
+    """Issue #46: the Consequence voting box comes before Probability in both
+    voting cards, and the summary table lists Consequence before Probability."""
+
+    def test_voting_cards_render_consequence_before_probability(self, test_client):
+        resp = test_client.get("/")
+        assert resp.status_code == 200
+        html = resp.text
+        assert html.index('id="consOptionsGroup"') < html.index('id="probOptionsGroup"')
+        assert html.index('id="adminConsOptionsGroup"') < html.index('id="adminProbOptionsGroup"')
+
+    def test_summary_table_header_lists_consequence_before_probability(self, test_client):
+        resp = test_client.get("/")
+        assert resp.status_code == 200
+        html = resp.text
+        assert html.index('data-i18n="table.colCons"') < html.index('data-i18n="table.colProb"')

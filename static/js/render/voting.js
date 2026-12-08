@@ -73,8 +73,8 @@ export function renderVotingControls(risk, hasVoted) {
   } else if (state.selectedProb && state.selectedCons) {
     const meta = getCellMeta(state.selectedProb, state.selectedCons);
     dom.mySelectionPreview.innerHTML =
-      `${t("voting.yourChoice")} <strong>${t("vote.probAxis")} ${state.selectedProb} (${probLabel(state.selectedProb, matrixSize())})</strong> &times; ` +
-      `<strong>${t("vote.consAxis")} ${state.selectedCons} (${consLabel(state.selectedCons, matrixSize())})</strong> ` +
+      `${t("voting.yourChoice")} <strong>${t("vote.consAxis")} ${state.selectedCons} (${consLabel(state.selectedCons, matrixSize())})</strong> &times; ` +
+      `<strong>${t("vote.probAxis")} ${state.selectedProb} (${probLabel(state.selectedProb, matrixSize())})</strong> ` +
       t("voting.previewScore", { score: meta.score, level: meta.level });
   } else {
     dom.mySelectionPreview.textContent = t("voting.hintVote");
@@ -109,8 +109,8 @@ export function renderAdminVotingControls(risk, hasVoted) {
   } else if (state.adminSelectedProb && state.adminSelectedCons) {
     const meta = getCellMeta(state.adminSelectedProb, state.adminSelectedCons);
     dom.adminMySelectionPreview.innerHTML =
-      `${t("voting.yourChoice")} <strong>${t("vote.probAxis")} ${state.adminSelectedProb} (${probLabel(state.adminSelectedProb, matrixSize())})</strong> &times; ` +
-      `<strong>${t("vote.consAxis")} ${state.adminSelectedCons} (${consLabel(state.adminSelectedCons, matrixSize())})</strong> ` +
+      `${t("voting.yourChoice")} <strong>${t("vote.consAxis")} ${state.adminSelectedCons} (${consLabel(state.adminSelectedCons, matrixSize())})</strong> &times; ` +
+      `<strong>${t("vote.probAxis")} ${state.adminSelectedProb} (${probLabel(state.adminSelectedProb, matrixSize())})</strong> ` +
       t("voting.previewScore", { score: meta.score, level: meta.level });
   } else {
     dom.adminMySelectionPreview.textContent = t("voting.hintVote");

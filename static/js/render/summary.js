@@ -59,7 +59,7 @@ export function renderSummaryTable(risks) {
     const effC = r.effective_consequence;
     const avgStr =
       r.avg_probability !== null && r.avg_consequence !== null
-        ? `S: ${String(r.avg_probability).replace(".", ",")} / K: ${String(r.avg_consequence).replace(".", ",")}`
+        ? `K: ${String(r.avg_consequence).replace(".", ",")} / S: ${String(r.avg_probability).replace(".", ",")}`
         : "-";
 
     const statusText = r.locked
@@ -73,8 +73,8 @@ export function renderSummaryTable(risks) {
       <td>${escapeHtml(r.label || "-")}</td>
       <td>${t("summary.votesSt", { count: r.vote_count })}</td>
       <td>${avgStr}</td>
-      <td>${effP ? `${effP} – ${probLabel(effP, matrixSize())}` : "-"}</td>
       <td>${effC ? `${effC} – ${consLabel(effC, matrixSize())}` : "-"}</td>
+      <td>${effP ? `${effP} – ${probLabel(effP, matrixSize())}` : "-"}</td>
       <td><strong>${r.score || "-"}</strong></td>
       <td>${r.level ? `<span class="mini-score-pill ${r.color}">${r.level}</span>` : "-"}</td>
       <td>${statusText}</td>

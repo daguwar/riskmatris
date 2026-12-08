@@ -159,7 +159,7 @@
                 <span aria-hidden="true">i</span>
               </summary>
               <p class="info-popup-content" data-i18n="create.matrixHint">
-                Antal nivåer på Sannolikhet- och Konsekvens-axlarna. 4×4 är standard;
+                Antal nivåer på Konsekvens- och Sannolikhet-axlarna. 4×4 är standard;
                 3×3 är enklare, 5×5 ger mer detaljer.
               </p>
             </details>
@@ -225,7 +225,7 @@
             <div class="active-risk-label-area">
               <!-- For participants: readable label -->
               <h2 id="participantRiskLabelDisplay" class="participant-risk-title" data-i18n="vote.riskLabelDefault">
-                Bedöm Sannolikhet och Konsekvens
+                Bedöm Konsekvens och Sannolikhet
               </h2>
             </div>
             <div id="activeRiskStatusTag" class="risk-status-tag" data-i18n="vote.statusOpen">Öppen för röstning</div>
@@ -269,6 +269,28 @@
           </div>
 
           <div class="voting-axes-grid">
+            <!-- Consequence (1..N, N = session matrix size) -->
+            <div class="voting-axis-box">
+              <div class="axis-title-row">
+                <h4 data-i18n="vote.consAxis">Konsekvens</h4>
+                <span class="axis-subtitle" data-i18n="vote.consAxisSub">Hur allvarlig blir följden om det sker?</span>
+              </div>
+              <div class="vote-options-list" id="consOptionsGroup">
+                <button type="button" class="vote-option-btn" data-cons="1" data-i18n-title="vote.cons1.short" data-i18n-aria-label="vote.cons1.full" title="Försumbar" aria-label="Konsekvens 1 – Försumbar">
+                  <span class="vote-num">1</span>
+                </button>
+                <button type="button" class="vote-option-btn" data-cons="2" data-i18n-title="vote.cons2.short" data-i18n-aria-label="vote.cons2.full" title="Måttlig" aria-label="Konsekvens 2 – Måttlig">
+                  <span class="vote-num">2</span>
+                </button>
+                <button type="button" class="vote-option-btn" data-cons="3" data-i18n-title="vote.cons3.short" data-i18n-aria-label="vote.cons3.full" title="Allvarlig" aria-label="Konsekvens 3 – Allvarlig">
+                  <span class="vote-num">3</span>
+                </button>
+                <button type="button" class="vote-option-btn" data-cons="4" data-i18n-title="vote.cons4.short" data-i18n-aria-label="vote.cons4.full" title="Mycket allvarlig" aria-label="Konsekvens 4 – Mycket allvarlig">
+                  <span class="vote-num">4</span>
+                </button>
+              </div>
+            </div>
+
             <!-- Probability (1..N, N = session matrix size) -->
             <div class="voting-axis-box">
               <div class="axis-title-row">
@@ -291,32 +313,11 @@
               </div>
             </div>
 
-            <!-- Consequence (1..N, N = session matrix size) -->
-            <div class="voting-axis-box">
-              <div class="axis-title-row">
-                <h4 data-i18n="vote.consAxis">Konsekvens</h4>
-                <span class="axis-subtitle" data-i18n="vote.consAxisSub">Hur allvarlig blir följden om det sker?</span>
-              </div>
-              <div class="vote-options-list" id="consOptionsGroup">
-                <button type="button" class="vote-option-btn" data-cons="1" data-i18n-title="vote.cons1.short" data-i18n-aria-label="vote.cons1.full" title="Försumbar" aria-label="Konsekvens 1 – Försumbar">
-                  <span class="vote-num">1</span>
-                </button>
-                <button type="button" class="vote-option-btn" data-cons="2" data-i18n-title="vote.cons2.short" data-i18n-aria-label="vote.cons2.full" title="Måttlig" aria-label="Konsekvens 2 – Måttlig">
-                  <span class="vote-num">2</span>
-                </button>
-                <button type="button" class="vote-option-btn" data-cons="3" data-i18n-title="vote.cons3.short" data-i18n-aria-label="vote.cons3.full" title="Allvarlig" aria-label="Konsekvens 3 – Allvarlig">
-                  <span class="vote-num">3</span>
-                </button>
-                <button type="button" class="vote-option-btn" data-cons="4" data-i18n-title="vote.cons4.short" data-i18n-aria-label="vote.cons4.full" title="Mycket allvarlig" aria-label="Konsekvens 4 – Mycket allvarlig">
-                  <span class="vote-num">4</span>
-                </button>
-              </div>
-            </div>
           </div>
 
           <div class="voting-footer">
             <div class="my-selection-preview" id="mySelectionPreview" aria-live="polite">
-              <span data-i18n="vote.footerHint">Välj både Sannolikhet och Konsekvens ovan.</span>
+              <span data-i18n="vote.footerHint">Välj både Konsekvens och Sannolikhet ovan.</span>
             </div>
           </div>
         </div>
@@ -349,12 +350,12 @@
               <!-- Summary box for averages & suggested placement -->
               <div class="stats-summary-pills hidden" id="activeStatsSummaryBox">
                 <div class="stat-chip">
-                  <span class="stat-label">Snitt Sannolikhet</span>
-                  <strong id="statAvgProb">-</strong>
-                </div>
-                <div class="stat-chip">
                   <span class="stat-label">Snitt Konsekvens</span>
                   <strong id="statAvgCons">-</strong>
+                </div>
+                <div class="stat-chip">
+                  <span class="stat-label">Snitt Sannolikhet</span>
+                  <strong id="statAvgProb">-</strong>
                 </div>
                 <div class="stat-chip stat-chip-highlight" id="statFinalChip">
                   <span class="stat-label">Placering</span>
@@ -507,6 +508,28 @@
             </div>
 
             <div class="voting-axes-grid">
+              <!-- Consequence (1..N, N = session matrix size) -->
+              <div class="voting-axis-box">
+                <div class="axis-title-row">
+                  <h4>Konsekvens</h4>
+                  <span class="axis-subtitle">Hur allvarlig blir följden om det sker?</span>
+                </div>
+                <div class="vote-options-list" id="adminConsOptionsGroup">
+                  <button type="button" class="vote-option-btn" data-cons="1" data-i18n-title="vote.cons1.short" data-i18n-aria-label="vote.cons1.full" title="Försumbar" aria-label="Konsekvens 1 – Försumbar">
+                    <span class="vote-num">1</span>
+                  </button>
+                  <button type="button" class="vote-option-btn" data-cons="2" data-i18n-title="vote.cons2.short" data-i18n-aria-label="vote.cons2.full" title="Måttlig" aria-label="Konsekvens 2 – Måttlig">
+                    <span class="vote-num">2</span>
+                  </button>
+                  <button type="button" class="vote-option-btn" data-cons="3" data-i18n-title="vote.cons3.short" data-i18n-aria-label="vote.cons3.full" title="Allvarlig" aria-label="Konsekvens 3 – Allvarlig">
+                    <span class="vote-num">3</span>
+                  </button>
+                  <button type="button" class="vote-option-btn" data-cons="4" data-i18n-title="vote.cons4.short" data-i18n-aria-label="vote.cons4.full" title="Mycket allvarlig" aria-label="Konsekvens 4 – Mycket allvarlig">
+                    <span class="vote-num">4</span>
+                  </button>
+                </div>
+              </div>
+
               <!-- Probability (1..N, N = session matrix size) -->
               <div class="voting-axis-box">
                 <div class="axis-title-row">
@@ -529,32 +552,11 @@
                 </div>
               </div>
 
-              <!-- Consequence (1..N, N = session matrix size) -->
-              <div class="voting-axis-box">
-                <div class="axis-title-row">
-                  <h4>Konsekvens</h4>
-                  <span class="axis-subtitle">Hur allvarlig blir följden om det sker?</span>
-                </div>
-                <div class="vote-options-list" id="adminConsOptionsGroup">
-                  <button type="button" class="vote-option-btn" data-cons="1" data-i18n-title="vote.cons1.short" data-i18n-aria-label="vote.cons1.full" title="Försumbar" aria-label="Konsekvens 1 – Försumbar">
-                    <span class="vote-num">1</span>
-                  </button>
-                  <button type="button" class="vote-option-btn" data-cons="2" data-i18n-title="vote.cons2.short" data-i18n-aria-label="vote.cons2.full" title="Måttlig" aria-label="Konsekvens 2 – Måttlig">
-                    <span class="vote-num">2</span>
-                  </button>
-                  <button type="button" class="vote-option-btn" data-cons="3" data-i18n-title="vote.cons3.short" data-i18n-aria-label="vote.cons3.full" title="Allvarlig" aria-label="Konsekvens 3 – Allvarlig">
-                    <span class="vote-num">3</span>
-                  </button>
-                  <button type="button" class="vote-option-btn" data-cons="4" data-i18n-title="vote.cons4.short" data-i18n-aria-label="vote.cons4.full" title="Mycket allvarlig" aria-label="Konsekvens 4 – Mycket allvarlig">
-                    <span class="vote-num">4</span>
-                  </button>
-                </div>
-              </div>
             </div>
 
             <div class="voting-footer">
               <div class="my-selection-preview" id="adminMySelectionPreview" aria-live="polite">
-                <span data-i18n="vote.footerHint">Välj både Sannolikhet och Konsekvens ovan.</span>
+                <span data-i18n="vote.footerHint">Välj både Konsekvens och Sannolikhet ovan.</span>
               </div>
             </div>
           </div>
@@ -621,9 +623,9 @@
                   <th data-i18n="table.colRisk">Risk #</th>
                   <th data-i18n="table.colLabel">Etikett / Anteckning</th>
                   <th data-i18n="table.colVotes">Röster</th>
-                  <th data-i18n="table.colAvg">Snitt (S / K)</th>
-                  <th data-i18n="table.colProb">Sannolikhet</th>
+                  <th data-i18n="table.colAvg">Snitt (K / S)</th>
                   <th data-i18n="table.colCons">Konsekvens</th>
+                  <th data-i18n="table.colProb">Sannolikhet</th>
                   <th data-i18n="table.colScore">Riskvärde</th>
                   <th data-i18n="table.colLevel">Risknivå</th>
                   <th data-i18n="table.colStatus">Status</th>
