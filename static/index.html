@@ -350,15 +350,15 @@
               <!-- Summary box for averages & suggested placement -->
               <div class="stats-summary-pills hidden" id="activeStatsSummaryBox">
                 <div class="stat-chip">
-                  <span class="stat-label">Snitt Konsekvens</span>
+                  <span class="stat-label" data-i18n="stat.avgCons">Snitt Konsekvens</span>
                   <strong id="statAvgCons">-</strong>
                 </div>
                 <div class="stat-chip">
-                  <span class="stat-label">Snitt Sannolikhet</span>
+                  <span class="stat-label" data-i18n="stat.avgProb">Snitt Sannolikhet</span>
                   <strong id="statAvgProb">-</strong>
                 </div>
                 <div class="stat-chip stat-chip-highlight" id="statFinalChip">
-                  <span class="stat-label">Placering</span>
+                  <span class="stat-label" data-i18n="stat.placement">Placering</span>
                   <strong id="statSuggestedCell">-</strong>
                 </div>
               </div>
@@ -511,8 +511,8 @@
               <!-- Consequence (1..N, N = session matrix size) -->
               <div class="voting-axis-box">
                 <div class="axis-title-row">
-                  <h4>Konsekvens</h4>
-                  <span class="axis-subtitle">Hur allvarlig blir följden om det sker?</span>
+                  <h4 data-i18n="vote.consAxis">Konsekvens</h4>
+                  <span class="axis-subtitle" data-i18n="vote.consAxisSub">Hur allvarlig blir följden om det sker?</span>
                 </div>
                 <div class="vote-options-list" id="adminConsOptionsGroup">
                   <button type="button" class="vote-option-btn" data-cons="1" data-i18n-title="vote.cons1.short" data-i18n-aria-label="vote.cons1.full" title="Försumbar" aria-label="Konsekvens 1 – Försumbar">
@@ -533,8 +533,8 @@
               <!-- Probability (1..N, N = session matrix size) -->
               <div class="voting-axis-box">
                 <div class="axis-title-row">
-                  <h4>Sannolikhet</h4>
-                  <span class="axis-subtitle">Hur troligt är det att risken inträffar?</span>
+                  <h4 data-i18n="vote.probAxis">Sannolikhet</h4>
+                  <span class="axis-subtitle" data-i18n="vote.probAxisSub">Hur troligt är det att risken inträffar?</span>
                 </div>
                 <div class="vote-options-list" id="adminProbOptionsGroup">
                   <button type="button" class="vote-option-btn" data-prob="1" data-i18n-title="vote.prob1.short" data-i18n-aria-label="vote.prob1.full" title="Osannolik" aria-label="Sannolikhet 1 – Osannolik">

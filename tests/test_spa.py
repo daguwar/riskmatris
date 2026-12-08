@@ -90,3 +90,15 @@ class TestConsequenceFirstOrder:
         assert resp.status_code == 200
         html = resp.text
         assert html.index('data-i18n="table.colCons"') < html.index('data-i18n="table.colProb"')
+
+    def test_stat_chip_labels_are_localized(self, test_client):
+        """The stat chips (avg consequence/probability, placement) must use
+        i18n keys, not hardcoded Swedish."""
+        resp = test_client.get("/")
+        assert resp.status_code == 200
+        html = resp.text
+        for key in ("stat.avgCons", "stat.avgProb", "stat.placement"):
+            assert f'data-i18n="{key}"' in html
+        # The admin voting panel reuses the participant axis keys
+        assert html.count('data-i18n="vote.consAxis"') == 2
+        assert html.count('data-i18n="vote.probAxis"') == 2
