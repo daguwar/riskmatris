@@ -17,7 +17,7 @@ A hosted instance runs at [https://riskmatris.se/](https://riskmatris.se/) — c
   - Calculated consensus recommendations based on the arithmetic mean, rounded up at `.5` (precautionary principle).
   - Manual override to adjust and lock a risk's final cell position after group discussion, plus "Reset to suggestion" to undo an accidental cell click without touching the votes.
   - Contextual locking: on a previous risk (e.g. after going back to redo the vote) a standalone "Lock placement" button appears that locks without creating a new risk.
-  - Projector mode with a toggleable full-screen QR code for late arrivals; the matrix scales down to fit smaller projector windows (e.g. beside a PowerPoint).
+  - Projector mode with a toggleable full-screen QR code for late arrivals; the matrix scales down to fit smaller projector windows (e.g. beside your slides).
   - Secure admin handover via single-use QR code or link with a 5-minute expiry.
 - **Export options:**
   - **PNG:** High-resolution rendering of the complete summary matrix.
