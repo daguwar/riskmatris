@@ -12,7 +12,7 @@ jobs:
         env:
           BODY: ${{ github.event.release.body }}
         run: |
-          printf '%s' "$BODY" | pandoc -f gfm -t html > release.html
+          printf '%s' "$BODY" | npx --yes marked --gfm > release.html
           {
             echo "html<<EOF"
             cat release.html
