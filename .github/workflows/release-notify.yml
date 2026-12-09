@@ -1,0 +1,29 @@
+name: Release notes to Matrix
+on:
+  release:
+    types: [published]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Convert release notes (Markdown to HTML)
+        id: md
+        env:
+          BODY: ${{ github.event.release.body }}
+        run: |
+          printf '%s' "$BODY" | pandoc -f gfm -t html > release.html
+          {
+            echo "html<<EOF"
+            cat release.html
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: lkiesow/matrix-notification@v1
+        with:
+          server: matrix.org
+          token: ${{ secrets.MATRIX_TOKEN }}
+          room: ${{ secrets.MATRIX_ROOM }}
+          message_type: m.notice
+          message: "New release: ${{ github.event.release.name }}"
+          formatted_message: "New release: <strong>${{ github.event.release.name }}</strong><p>${{ steps.md.outputs.html }}</p>"
