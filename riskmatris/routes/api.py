@@ -65,6 +65,7 @@ async def health_check(state: AppState = Depends(get_app_state)):
         # Fixed relative path on purpose: the configured absolute DB path would
         # leak the server layout.
         "db_path": "data/riskmatris.db",
+        "version": config.APP_VERSION,
     }
 
 
