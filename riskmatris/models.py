@@ -58,6 +58,7 @@ class HealthResponse(BaseModel):
     status: str
     active_sessions: int
     db_path: str
+    version: str
 
 
 class CreateSessionResponse(BaseModel):

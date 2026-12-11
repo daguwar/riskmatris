@@ -1,6 +1,7 @@
 """Integration tests for the REST API endpoints (riskmatris.routes.api)."""
 
 from app import MAX_TITLE_LENGTH
+from riskmatris.config import APP_VERSION
 
 # ---------------------------------------------------------------------------
 # /health endpoint (integration test with httpx)
@@ -18,6 +19,13 @@ class TestHealthEndpoint:
         assert "active_sessions" in data
         assert isinstance(data["active_sessions"], int)
         assert "db_path" in data
+        assert data["version"] == APP_VERSION
+
+    def test_app_version_is_semver(self):
+        # The release tag must be exactly "v" + APP_VERSION (see AGENTS.md)
+        import re
+
+        assert re.fullmatch(r"\d+\.\d+\.\d+", APP_VERSION), APP_VERSION
 
 
 # ---------------------------------------------------------------------------

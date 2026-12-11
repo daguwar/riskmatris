@@ -54,4 +54,6 @@ async def serve_spa(request: Request, session_id: str | None = None):
     # Inject the asset content hash into the meta tag so the client can
     # cache-bust its i18n JSON fetches the same way as the JS/CSS references
     html = html.replace("__STATIC_VERSION__", version)
+    # Inject the app version (shown in the /about footer)
+    html = html.replace("__APP_VERSION__", config.APP_VERSION)
     return HTMLResponse(content=html)

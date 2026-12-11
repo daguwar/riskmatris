@@ -11,7 +11,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 
-from riskmatris.config import ENABLE_DOCS, SESSION_CLEANUP_INTERVAL, logger
+from riskmatris.config import APP_VERSION, ENABLE_DOCS, SESSION_CLEANUP_INTERVAL, logger
+
+__version__ = APP_VERSION
 from riskmatris.db import load_sessions_from_db_async
 from riskmatris.routes import api, spa, ws
 from riskmatris.state import AppState, default_state

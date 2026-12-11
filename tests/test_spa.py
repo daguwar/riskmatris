@@ -73,6 +73,17 @@ class TestAboutPage:
         assert resp.status_code == 200
         assert 'href="/about"' in resp.text
 
+    def test_about_page_shows_version_and_support_mail(self, test_client):
+        from riskmatris.config import APP_VERSION
+
+        resp = test_client.get("/about")
+        assert resp.status_code == 200
+        # The version placeholder is replaced server-side with the running version
+        assert "__APP_VERSION__" not in resp.text
+        assert APP_VERSION in resp.text
+        # The feedback line links to the support mailbox
+        assert 'href="mailto:support@riskmatris.se"' in resp.text
+
 
 class TestConsequenceFirstOrder:
     """Issue #46: the Consequence voting box comes before Probability in both
