@@ -19,6 +19,11 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
+      # MATRIX_TOKEN must be a long-lived access token of a dedicated bot
+      # account (create it via a server-side m.login.password call, not an
+      # Element web session token). Matrix access tokens do not expire on
+      # their own – they only become invalid when revoked, so never log the
+      # bot account out or regenerate its token.
       - uses: lkiesow/matrix-notification@v1
         with:
           server: matrix.org
