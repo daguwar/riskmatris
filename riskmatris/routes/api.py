@@ -100,10 +100,12 @@ async def create_session(
     }
     state.sessions[session_id] = session
     await db.save_session_to_db_async(session)
+    # The session title is deliberately not logged: container logs are kept
+    # by the runtime (bounded by log rotation), and titles may contain
+    # project names or other sensitive context.
     logger.info(
-        "New session created: %s – '%s' (threshold: %d, matrix: %dx%d)",
+        "New session created: %s (threshold: %d, matrix: %dx%d)",
         session_id,
-        title,
         threshold,
         matrix_size,
         matrix_size,
