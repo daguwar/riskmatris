@@ -15,6 +15,13 @@ services:
       # Production (docker-compose.traefik.yml) leaves this off.
       - RISKMATRIS_ENABLE_DOCS=1
     restart: unless-stopped
+    # Bound log retention: the default json-file driver keeps logs forever,
+    # but the app logs client IPs on rate-limit hits – rotate to cap exposure.
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 30s

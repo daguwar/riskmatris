@@ -30,6 +30,14 @@ services:
       # published "ports:" entry.
       - FORWARDED_ALLOW_IPS=*
     restart: unless-stopped
+    # Bound log retention: the default json-file driver keeps logs forever,
+    # but the app logs real client IPs on rate-limit hits – rotate to cap
+    # exposure.
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 30s
