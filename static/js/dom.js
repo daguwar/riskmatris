@@ -62,6 +62,8 @@ export function initDom() {
   dom.btnResetVotes = document.getElementById("btnResetVotes");
   dom.btnResetPlacement = document.getElementById("btnResetPlacement");
   dom.btnLockRisk = document.getElementById("btnLockRisk");
+  dom.btnUnlockRisk = document.getElementById("btnUnlockRisk");
+  dom.btnDeleteRisk = document.getElementById("btnDeleteRisk");
   dom.btnSaveAndNext = document.getElementById("btnSaveAndNext");
 
   dom.votingPanelCard = document.getElementById("votingPanelCard");
