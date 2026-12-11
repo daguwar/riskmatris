@@ -31,5 +31,6 @@
 - Run `pytest -q`, `ruff check .`, `ruff format --check .` before committing — CI runs the same.
 - Small fixes go straight to `master`; features/fixes with scope go on `feature/<name>` + PR with `Closes #N`.
 - Releases: annotated tag `vX.Y.Z` (`git tag -a`), push the tag, create a GitHub release from it. Minor per feature batch, patch for fixes.
+- Version: `APP_VERSION` in `riskmatris/config.py` (shown on `/about` and in `/health`) is bumped in the same PR that ships the user-facing change, and the release tag must be exactly `v` + that version. Before tagging, verify they match: `grep APP_VERSION riskmatris/config.py` vs the intended tag. There is a test enforcing semver format.
 - Test on the test instance (separate container via `RISKMATRIS_CONTAINER_NAME`) before tagging.
 - Commit messages in English, imperative mood; generated-by trailer is added by the tooling.

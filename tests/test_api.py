@@ -21,6 +21,12 @@ class TestHealthEndpoint:
         assert "db_path" in data
         assert data["version"] == APP_VERSION
 
+    def test_app_version_is_semver(self):
+        # The release tag must be exactly "v" + APP_VERSION (see AGENTS.md)
+        import re
+
+        assert re.fullmatch(r"\d+\.\d+\.\d+", APP_VERSION), APP_VERSION
+
 
 # ---------------------------------------------------------------------------
 # POST /api/sessions (title sanitization + rate limit, integration)
