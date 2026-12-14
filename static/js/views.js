@@ -194,6 +194,14 @@ export function handleSessionState(newState) {
   // went back to a previous risk to redo it; on the newest risk "Lock & next"
   // is the single action, so the button stays hidden there
   dom.btnLockRisk.classList.toggle("hidden", activeRisk.number === maxNum);
+  // Unlock button (issue #35) – only shown when risk is locked
+  if (dom.btnUnlockRisk) {
+    dom.btnUnlockRisk.classList.toggle("hidden", !activeRisk.locked);
+  }
+  // Delete button (issue #34) – only shown when there's more than one risk
+  if (dom.btnDeleteRisk) {
+    dom.btnDeleteRisk.classList.toggle("hidden", newState.risks.length <= 1);
+  }
   // "Reset to suggestion" is only useful when a manual placement override
   // differs from the vote-based suggestion (e.g. an accidental cell click)
   const placementDiffers =

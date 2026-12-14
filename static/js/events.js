@@ -412,6 +412,23 @@ export function bindSessionEvents() {
     sendWsAction({ action: "lock_risk" });
   });
 
+  // Admin: unlock a locked risk (issue #35)
+  dom.btnUnlockRisk.addEventListener("click", () => {
+    sendWsAction({ action: "unlock_risk" });
+  });
+
+  // Admin: delete a risk (issue #34) - requires confirmation
+  dom.btnDeleteRisk.addEventListener("click", () => {
+    if (confirm(t("events.confirmDelete"))) {
+      if (state.sessionState) {
+        sendWsAction({
+          action: "delete_risk",
+          number: state.sessionState.active_risk_number,
+        });
+      }
+    }
+  });
+
   // Admin: save & next risk
   dom.btnSaveAndNext.addEventListener("click", () => {
     sendWsAction({ action: "next_risk", auto_lock: true });
