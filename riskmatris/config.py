@@ -11,7 +11,7 @@ __all__ = ["JsonFormatter"]
 
 # Application version, shown on the /about page and in /health. Bump together
 # with the release tag (vX.Y.Z).
-APP_VERSION = "1.11.0"
+APP_VERSION = "1.12.0"
 
 # ---------------------------------------------------------------------------
 # Logging
