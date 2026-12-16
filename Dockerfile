@@ -2,7 +2,7 @@
 # just a tag: a tag can be moved to different content, a digest cannot.
 # Dependabot (.github/dependabot.yml) proposes updates of this digest.
 # Current: python:3.12-slim manifest list, resolved 2026-11-04.
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 WORKDIR /app
 
