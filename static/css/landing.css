@@ -190,6 +190,14 @@
   color: var(--text-faint);
 }
 
+/* The version links to its GitHub release notes. Underline (not color alone)
+   marks it as a link, per WCAG 1.4.1; focus outline comes from the global
+   :focus rule in base.css. */
+.about-version a {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
 /* Remaining lifetime shown on recent-session chips */
 .recent-chip .recent-expires {
   margin-left: 7px;

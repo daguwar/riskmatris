@@ -84,6 +84,15 @@ class TestAboutPage:
         # The feedback line links to the support mailbox
         assert 'href="mailto:support@riskmatris.se"' in resp.text
 
+    def test_about_version_links_to_release_notes(self, test_client):
+        from riskmatris.config import APP_VERSION
+
+        resp = test_client.get("/about")
+        assert resp.status_code == 200
+        # The version links to the matching GitHub release tag ("v" + APP_VERSION,
+        # the tagging convention in AGENTS.md)
+        assert f'href="https://github.com/daguwar/riskmatris/releases/tag/v{APP_VERSION}"' in resp.text
+
 
 class TestConsequenceFirstOrder:
     """Issue #46: the Consequence voting box comes before Probability in both
